@@ -3,8 +3,6 @@
 
 Ferramenta simples e nativa para criar papéis de parede dinâmicos que alternam automaticamente entre uma versão **Dia** e uma versão **Noite** no **KDE Plasma 6**, sem precisar instalar plugins ou aplicativos externos.
 
-![Preview no KDE Plasma 6](preview.png)
-
 ## Como funciona no KDE Plasma 6
 
 O KDE Plasma suporta nativamente papéis de parede com variação dia/noite quando organizados em pacotes locais dentro de `~/.local/share/wallpapers/` seguindo esta estrutura:
