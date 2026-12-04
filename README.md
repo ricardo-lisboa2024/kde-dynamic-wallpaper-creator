@@ -1,5 +1,5 @@
 # Criador de Papel de Parede Dinâmico (Dia / Noite) — KDE Plasma 6
-![Preview do Breeze Dark Blue](Dynamic_wallpaper_preview.png)
+![Preview do Criador de Papel de Parede Dinâmico](Dynamic_wallpaper_preview.png)
 
 Ferramenta simples e nativa para criar papéis de parede dinâmicos que alternam automaticamente entre uma versão **Dia** e uma versão **Noite** no **KDE Plasma 6**, sem precisar instalar plugins ou aplicativos externos.
 
