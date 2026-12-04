@@ -21,12 +21,14 @@ read -p "Nome do autor [Padrão: $USER]: " AUTOR_NOME
 AUTOR_NOME=${AUTOR_NOME:-$USER}
 
 read -e -p "Caminho da imagem para o DIA (arraste o arquivo aqui): " IMG_DIA
-IMG_DIA="${IMG_DIA//\'/}" # Remove aspas simples se arrastado no terminal
-IMG_DIA="${IMG_DIA//\"/}" # Remove aspas duplas se arrastado no terminal
+IMG_DIA="${IMG_DIA//\'/}"
+IMG_DIA="${IMG_DIA//\"/}"
+IMG_DIA=$(echo "$IMG_DIA" | xargs)
 
 read -e -p "Caminho da imagem para a NOITE (arraste o arquivo aqui): " IMG_NOITE
 IMG_NOITE="${IMG_NOITE//\'/}"
 IMG_NOITE="${IMG_NOITE//\"/}"
+IMG_NOITE=$(echo "$IMG_NOITE" | xargs)
 
 # Valida se os arquivos existem
 if [ ! -f "$IMG_DIA" ] || [ ! -f "$IMG_NOITE" ]; then
@@ -46,7 +48,7 @@ rm -rf "$DESTINO"
 mkdir -p "$DESTINO/contents/images"
 mkdir -p "$DESTINO/contents/images_dark"
 
-# 3. Detecta a resolução da imagem (se 'file' ou 'identify' estiver disponível) ou usa 1920x1080
+# 3. Detecta a resolução da imagem ou usa 1920x1080
 EXT_DIA="${IMG_DIA##*.}"
 EXT_NOITE="${IMG_NOITE##*.}"
 
@@ -57,7 +59,7 @@ cp "$IMG_DIA" "$DESTINO/contents/images/${RESOLUCAO}.${EXT_DIA}"
 cp "$IMG_NOITE" "$DESTINO/contents/images_dark/${RESOLUCAO}.${EXT_NOITE}"
 
 # 4. Cria o metadata.json no padrão do KDE Plasma 6
-cat << EOF > "$DESTINO/metadata.json"
+cat << JSON_EOF > "$DESTINO/metadata.json"
 {
     "KPackageStructure": "Plasma/Wallpaper",
     "KPlugin": {
@@ -71,3 +73,12 @@ cat << EOF > "$DESTINO/metadata.json"
         "Name": "$TEMA_NOME"
     }
 }
+JSON_EOF
+
+echo ""
+echo "=================================================================="
+echo "Sucesso! O papel de parede '$TEMA_NOME' foi instalado."
+echo "Abra: Configurações do Sistema > Papel de parede"
+echo "E marque: Alternar papéis de parede dinâmicos > Baseado no ciclo dia-noite"
+echo "=================================================================="
+exit 0
