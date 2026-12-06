@@ -1,66 +1,66 @@
-# Criador de Papel de Parede Dinâmico (Dia / Noite) — KDE Plasma 6
-![Preview do Criador de Papel de Parede Dinâmico](Dynamic_wallpaper_preview.png)
+# Dynamic Wallpaper Creator (Day / Night) — KDE Plasma 6
+![Dynamic Wallpaper Creator Preview](Dynamic_wallpaper_preview.png)
 
-Ferramenta simples e nativa para criar papéis de parede dinâmicos que alternam automaticamente entre uma versão **Dia** e uma versão **Noite** no **KDE Plasma 6**, sem precisar instalar plugins ou aplicativos externos.
+A simple, native tool to create dynamic wallpapers that automatically switch between a **Day** and a **Night** version in **KDE Plasma 6**, without needing to install third-party plugins or external applications.
 
-## Como funciona no KDE Plasma 6
+## How It Works in KDE Plasma 6
 
-O KDE Plasma suporta nativamente papéis de parede com variação dia/noite quando organizados em pacotes locais dentro de `~/.local/share/wallpapers/` seguindo esta estrutura:
+KDE Plasma natively supports day/night wallpapers when organized as local packages inside `~/.local/share/wallpapers/` using the following directory structure:
 
 ```text
-meu-tema/
+my-theme/
 ├── metadata.json
 └── contents/
     ├── images/
-    │   └── 1920x1080.jpg       # Imagem exibida durante o dia
+    │   └── 1920x1080.jpg       # Image displayed during the day
     └── images_dark/
-        └── 1920x1080.jpg       # Imagem exibida à noite (modo escuro)
+        └── 1920x1080.jpg       # Image displayed at night (dark mode)
 ```
 
-## Método 1: Usando o Script Automático (Recomendado)
+## Method 1: Using the Automated Script (Recommended)
 
-1. Clone este repositório:
+1. Clone this repository:
    ```bash
    git clone https://github.com
    cd kde-dynamic-wallpaper-creator
    ```
 
-2. Execute o script interativo:
+2. Run the interactive script:
    ```bash
-   chmod +x criar-wallpaper-dinamico.sh
-   ./criar-wallpaper-dinamico.sh
+   chmod +x create-dynamic-wallpaper.sh
+   ./create-dynamic-wallpaper.sh
    ```
 
-3. Informe o **nome do tema**, o **autor** e o **caminho das imagens** de dia e noite (você pode simplesmente arrastar os arquivos de imagem para dentro da janela do terminal).
+3. Enter the **theme name**, **author name**, and the **file paths** for the day and night images (you can simply drag and drop the image files directly into the terminal window).
 
-## Método 2: Criação Manual
+## Method 2: Manual Setup
 
-Caso prefira montar manualmente:
+If you prefer to set it up manually:
 
-1. Crie as pastas dentro do seu diretório de usuário:
+1. Create the folders inside your user directory:
    ```bash
-   mkdir -p ~/.local/share/wallpapers/meu-tema/contents/{images,images_dark}
+   mkdir -p ~/.local/share/wallpapers/my-theme/contents/{images,images_dark}
    ```
-2. Copie a imagem clara para `contents/images/` e a imagem escura para `contents/images_dark/`, renomeando ambas com a resolução (ex: `1920x1080.png` ou `1920x1080.jpg`).
-3. Crie o arquivo `metadata.json` na raiz de `~/.local/share/wallpapers/meu-tema/`:
+2. Copy the light image to `contents/images/` and the dark image to `contents/images_dark/`, renaming both to match their resolution (e.g., `1920x1080.png` or `1920x1080.jpg`).
+3. Create the `metadata.json` file in the root of `~/.local/share/wallpapers/my-theme/`:
    ```json
    {
        "KPackageStructure": "Plasma/Wallpaper",
        "KPlugin": {
            "Authors": [
                {
-                   "Name": "Seu Nome"
+                   "Name": "Your Name"
                }
            ],
-           "Id": "meu-tema",
+           "Id": "my-theme",
            "License": "CC-BY-SA-4.0",
-           "Name": "Meu Tema"
+           "Name": "My Theme"
        }
    }
    ```
 
-## Como ativar no KDE Plasma 6
+## How to Enable in KDE Plasma 6
 
-1. Clique com o botão direito na Área de Trabalho e escolha **Configurar área de trabalho e papel de parede**.
-2. Em **Alternar papéis de parede dinâmicos**, selecione **Baseado no ciclo dia-noite** (ou *Usar versão escura quando o esquema de cores escuro estiver ativo*).
-3. Selecione o seu tema recém-criado na lista e clique em **Aplicar**.
+1. Right-click on the Desktop and select **Desktop and Wallpaper** (or **Configure Desktop and Wallpaper**).
+2. Under **Switch dynamic wallpapers**, select **Based on day-night cycle** (or *Use dark version when dark color scheme is active*).
+3. Select your newly created theme from the list and click **Apply**.
