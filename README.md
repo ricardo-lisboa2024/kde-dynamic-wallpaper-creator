@@ -1,5 +1,5 @@
 # Dynamic Wallpaper Creator (Day / Night) — KDE Plasma 6
-![Dynamic Wallpaper Creator Preview](Dynamic_wallpaper_preview.png)
+![Dynamic Wallpaper Creator Preview](Dynamic_wallpaper_preview.jpg)
 
 A simple, native tool to create dynamic wallpapers that automatically switch between a **Day** and a **Night** version in **KDE Plasma 6**, without needing to install third-party plugins or external applications.
 
