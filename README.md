@@ -64,3 +64,7 @@ If you prefer to set it up manually:
 1. Right-click on the Desktop and select **Desktop and Wallpaper** (or **Configure Desktop and Wallpaper**).
 2. Under **Switch dynamic wallpapers**, select **Based on day-night cycle** (or *Use dark version when dark color scheme is active*).
 3. Select your newly created theme from the list and click **Apply**.
+
+## License & Disclaimer
+
+* **License:** Licensed under **LGPL-2.1+**
