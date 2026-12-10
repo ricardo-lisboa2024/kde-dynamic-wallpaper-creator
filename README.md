@@ -3,6 +3,16 @@
 
 A simple, native tool to create dynamic wallpapers that automatically switch between a **Day** and a **Night** version in **KDE Plasma 6**, without needing to install third-party plugins or external applications.
 
+This is a personal project, not an official KDE tool.
+
+## Requirements
+
+- KDE Plasma 6 with the default wallpaper plugin (no extra package needed).
+- Bash and the `file` utility (usually already installed; on Arch it comes from the `file` package).
+- `jq` is optional: when present, the generated `metadata.json` is validated.
+- No root access: everything is written under `~/.local/share/wallpapers/`
+  (or `$XDG_DATA_HOME/wallpapers/` if you set that variable).
+
 ## How It Works in KDE Plasma 6
 
 KDE Plasma natively supports day/night wallpapers when organized as local packages inside `~/.local/share/wallpapers/` using the following directory structure:
@@ -21,7 +31,7 @@ my-theme/
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/ricardo-lisboa2024/kde-dynamic-wallpaper-creator.git
    cd kde-dynamic-wallpaper-creator
    ```
 
@@ -32,6 +42,16 @@ my-theme/
    ```
 
 3. Enter the **theme name**, **author name**, and the **file paths** for the day and night images (you can simply drag and drop the image files directly into the terminal window).
+
+The theme name is turned into a folder id (`My Theme` becomes `my-theme`), so it needs at least one Latin letter or digit. If a theme with the same name already exists, the script asks before replacing it.
+
+### Options
+
+| Option | Effect |
+|---|---|
+| `-y`, `--yes` | Replace an existing theme without asking |
+| `--license SPDX` | License written to `metadata.json` (default: `CC-BY-SA-4.0`) |
+| `-h`, `--help` | Show the usage summary |
 
 ## Method 2: Manual Setup
 
@@ -58,6 +78,11 @@ If you prefer to set it up manually:
        }
    }
    ```
+
+The `License` field describes the wallpaper package, not this script, and it is
+shown in the Plasma wallpaper settings. The script writes `CC-BY-SA-4.0` by
+default; pass `--license` (for example `--license MIT`) or edit the field if
+your images use another license.
 
 ## How to Enable in KDE Plasma 6
 
