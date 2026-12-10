@@ -67,4 +67,9 @@ If you prefer to set it up manually:
 
 ## License
 
-* **License:** Licensed under **LGPL-2.1+**
+Copyright (C) 2026 Ricardo Lisboa
+
+This project is licensed under the **GNU General Public License, version 2 or
+any later version** (GPL-2.0-or-later): you may copy, modify and redistribute
+it under the same terms, without warranty. The full text is in
+[LICENSE](LICENSE).
