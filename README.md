@@ -31,7 +31,7 @@ my-theme/
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/ricardo-lisboa2024/kde-dynamic-wallpaper-creator.git
+   git clone https://github.com
    cd kde-dynamic-wallpaper-creator
    ```
 
@@ -89,6 +89,25 @@ your images use another license.
 1. Right-click on the Desktop and select **Desktop and Wallpaper** (or **Configure Desktop and Wallpaper**).
 2. Under **Switch dynamic wallpapers**, select **Based on day-night cycle** (or *Use dark version when dark color scheme is active*).
 3. Select your newly created theme from the list and click **Apply**.
+
+## Bonus: Auto-Sync Desktop & Lock Screen Wallpaper (Plasma 6)
+
+By default, KDE Plasma does not automatically apply your desktop wallpaper (or dynamic day/night theme) to the lock screen. This repository includes a lightweight `systemd` user service using `inotifywait` that mirrors any desktop wallpaper change directly to your lock screen in real time.
+
+### Prerequisites
+- `inotify-tools` (e.g., `sudo pacman -S inotify-tools` on Arch Linux)
+
+### Installation
+```bash
+chmod +x extras/install-lockscreen-sync.sh
+./extras/install-lockscreen-sync.sh
+```
+
+### Uninstall
+```bash
+chmod +x extras/uninstall-lockscreen-sync.sh
+./extras/uninstall-lockscreen-sync.sh
+```
 
 ## License
 
