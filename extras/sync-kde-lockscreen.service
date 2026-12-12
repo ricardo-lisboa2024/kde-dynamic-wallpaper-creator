@@ -1,0 +1,11 @@
+[Unit]
+Description=Sync KDE Plasma desktop wallpaper with lock screen
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/sync-kde-lockscreen.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

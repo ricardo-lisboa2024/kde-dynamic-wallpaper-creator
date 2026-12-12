@@ -3,11 +3,11 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-echo "Instalando sincronizador de papel de parede da tela de bloqueio..."
+echo "Installing KDE Plasma lock screen wallpaper sync service..."
 
-# Verifica dependência
+# Check dependency
 if ! command -v inotifywait &> /dev/null; then
-    echo "Erro: 'inotify-tools' não está instalado. Instale-o antes de continuar (ex: sudo pacman -S inotify-tools)."
+    echo "Error: 'inotify-tools' is not installed. Please install it first (e.g., sudo pacman -S inotify-tools)."
     exit 1
 fi
 
@@ -20,6 +20,8 @@ chmod +x "$HOME/.local/bin/sync-kde-lockscreen.sh"
 cp "$SCRIPT_DIR/sync-kde-lockscreen.service" "$HOME/.config/systemd/user/sync-kde-lockscreen.service"
 
 systemctl --user daemon-reload
-systemctl --user enable --now sync-kde-lockscreen.service
+systemctl --user enable sync-kde-lockscreen.service
+systemctl --user restart sync-kde-lockscreen.service
 
-echo "Concluído! A tela de bloqueio agora será sincronizada automaticamente com a área de trabalho."
+echo "Done! Your lock screen wallpaper will now stay in sync with your desktop."
+
