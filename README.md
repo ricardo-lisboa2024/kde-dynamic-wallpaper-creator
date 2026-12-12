@@ -31,7 +31,7 @@ my-theme/
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com
+   git https://github.com/ricardo-lisboa2024/kde-dynamic-wallpaper-creator
    cd kde-dynamic-wallpaper-creator
    ```
 
